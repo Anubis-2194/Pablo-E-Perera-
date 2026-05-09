@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Activity validation
+    function isValidActivity(data) {
+      return data.keys().hasAll(['area', 'activityName', 'date', 'totalParticipants', 'createdBy', 'createdAt'])
+        && data.area is string && data.area.size() <= 200
+        && data.activityName is string && data.activityName.size() <= 500
+        && data.date is string // Stored as ISO string or timestamp, but in this rule we check if it is provided
+        && data.totalParticipants is number
+        && data.childrenBoys is number
+        && data.childrenGirls is number
+        && data.adultsMen is number
+        && data.adultsWomen is number
+        && data.createdBy == request.auth.uid;
+    }
+
+    match /activities/{activityId} {
+      allow get: if isSignedIn() && existing().createdBy == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.createdBy == request.auth.uid;
+      allow create: if isSignedIn() && isValidActivity(incoming()) && incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isOwner(existing().createdBy) && isValidActivity(incoming()) 
+        && incoming().createdAt == existing().createdAt
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'area', 'activityName', 'date', 'totalParticipants', 
+            'childrenBoys', 'childrenGirls', 'adultsMen', 'adultsWomen', 'observations'
+          ])
+        );
+      allow delete: if isSignedIn() && isOwner(existing().createdBy);
+    }
+  }
+}

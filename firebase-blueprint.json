@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "activity": {
+      "title": "Actividad",
+      "description": "Registro de una actividad con datos demográficos de participantes.",
+      "type": "object",
+      "properties": {
+        "area": {
+          "type": "string",
+          "description": "Área donde se realizó la actividad"
+        },
+        "activityName": {
+          "type": "string",
+          "description": "Nombre de la actividad"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de la actividad"
+        },
+        "totalParticipants": {
+          "type": "number",
+          "description": "Número total de participantes"
+        },
+        "childrenBoys": {
+          "type": "number",
+          "description": "Número de niños participantes"
+        },
+        "childrenGirls": {
+          "type": "number",
+          "description": "Número de niñas participantes"
+        },
+        "adultsMen": {
+          "type": "number",
+          "description": "Número de hombres participantes"
+        },
+        "adultsWomen": {
+          "type": "number",
+          "description": "Número de mujeres participantes"
+        },
+        "observations": {
+          "type": "string",
+          "description": "Observaciones adicionales"
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID del usuario que creó el registro"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación del registro"
+        }
+      },
+      "required": [
+        "area",
+        "activityName",
+        "date",
+        "totalParticipants",
+        "createdBy",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "activities": {
+      "schema": "activity",
+      "description": "Colección de actividades registradas"
+    }
+  }
+}
