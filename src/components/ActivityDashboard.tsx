@@ -1,8 +1,8 @@
 import { useEffect, useState, useMemo } from 'react';
 import { activityService } from '../services/activityService';
 import { Activity } from '../types';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { 
   BarChart, 
   Bar, 
@@ -32,7 +32,7 @@ import {
 } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Users, UserIcon, BabyIcon, Calendar as CalendarIcon, TrendingUp } from 'lucide-react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const COLORS = ['#6366f1', '#0f172a', '#94a3b8', '#cbd5e1'];
 

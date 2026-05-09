@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Plus, Loader2 } from 'lucide-react';
-import { Button } from './ui/button';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from './ui/dialog';
+} from '@/components/ui/dialog';
 import {
   Form,
   FormControl,
@@ -19,8 +19,8 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from './ui/form';
-import { Input } from './ui/input';
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import { activityService } from '../services/activityService';
 
 const formSchema = z.object({
@@ -41,7 +41,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
   const [loading, setLoading] = useState(false);
 
   const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema) as any,
     defaultValues: {
       area: '',
       activityName: '',
@@ -53,8 +53,6 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
       observations: '',
     },
   });
-
-  const formControl = form.control as any;
 
   async function onSubmit(values: FormValues) {
     setLoading(true);
@@ -109,7 +107,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
               <div className="grid grid-cols-2 gap-4">
                 <FormField
-                  control={formControl}
+                  control={form.control}
                   name="area"
                   render={({ field }) => (
                     <FormItem>
@@ -122,7 +120,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
                   )}
                 />
                 <FormField
-                  control={formControl}
+                  control={form.control}
                   name="date"
                   render={({ field }) => (
                     <FormItem>
@@ -137,7 +135,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
               </div>
 
               <FormField
-                control={formControl}
+                control={form.control}
                 name="activityName"
                 render={({ field }) => (
                   <FormItem>
@@ -152,7 +150,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
 
               <div className="grid grid-cols-4 gap-3 pt-2">
                 <FormField
-                  control={formControl}
+                  control={form.control}
                   name="childrenBoys"
                   render={({ field }) => (
                     <FormItem className="text-center">
@@ -164,7 +162,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
                   )}
                 />
                 <FormField
-                  control={formControl}
+                  control={form.control}
                   name="childrenGirls"
                   render={({ field }) => (
                     <FormItem className="text-center">
@@ -176,7 +174,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
                   )}
                 />
                 <FormField
-                  control={formControl}
+                  control={form.control}
                   name="adultsMen"
                   render={({ field }) => (
                     <FormItem className="text-center">
@@ -188,7 +186,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
                   )}
                 />
                 <FormField
-                  control={formControl}
+                  control={form.control}
                   name="adultsWomen"
                   render={({ field }) => (
                     <FormItem className="text-center">
@@ -202,7 +200,7 @@ export function ActivityForm({ onSuccess }: { onSuccess: () => void }) {
               </div>
 
               <FormField
-                control={formControl}
+                control={form.control}
                 name="observations"
                 render={({ field }) => (
                   <FormItem>

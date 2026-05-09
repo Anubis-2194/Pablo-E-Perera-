@@ -5,13 +5,13 @@
 
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth, signInWithGoogle } from './lib/firebase';
-import { ActivityDashboard } from './components/ActivityDashboard';
-import { ActivityForm } from './components/ActivityForm';
-import { ActivityList } from './components/ActivityList';
-import { Button } from './components/ui/button';
+import { auth, signInWithGoogle } from '@/lib/firebase';
+import { ActivityDashboard } from '@/components/ActivityDashboard';
+import { ActivityForm } from '@/components/ActivityForm';
+import { ActivityList } from '@/components/ActivityList';
+import { Button } from '@/components/ui/button';
 import { LogIn, LogOut, Plus, LayoutDashboard, List as ListIcon } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
